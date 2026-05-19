@@ -4,29 +4,32 @@
 
 ## 模板变量
 
-| 变量 | 说明 |
-|------|------|
-| `{{cssclasses}}` | CSS 样式类，固定为 `wereadstyle` |
-| `{{title}}` | 书名 |
-| `{{author}}` | 作者名（已处理国籍标识和多作者） |
-| `{{aliases}}` | 书名别名数组 |
-| `{{cover}}` | 封面图 URL |
-| `{{bookId}}` | 书籍 ID |
-| `{{tags}}` | 标签数组（包含 reading、book 及处理后的作者名） |
-| `{{status}}` | 阅读状态（想读/在读/已读） |
-| `{{progress}}` | 阅读进度（0-100） |
-| `{{readingTime}}` | 阅读时长（如"7小时7分钟"） |
-| `{{startDate}}` | 开始阅读日期（YYYY-MM-DD） |
-| `{{finishDate}}` | 完成阅读日期（YYYY-MM-DD） |
-| `{{lastReadDate}}` | 最后阅读日期（YYYY-MM-DD） |
-| `{{exportTime}}` | 导出时间（YYYY/M/D HH:mm:ss） |
-| `{{#chapters}}...{{/chapters}}` | 章节循环块 |
-| `{{chapterTitle}}` | 章节标题 |
-| `{{underlineText}}` | 划线原文 |
-| `{{reviewText}}` | 想法/点评内容 |
-| `{{createTime}}` | 创建时间 |
-| `{{#reviews}}...{{/reviews}}` | 书评循环块 |
-| `{{reviewText}}` | 书评内容 |
+| 变量 | 说明 | 批量导出 | 单本导出 |
+|------|------|:--------:|:--------:|
+| `{{cssclasses}}` | CSS 样式类，固定为 `wereadstyle` | ✅ | ✅ |
+| `{{title}}` | 书名 | ✅ | ✅ |
+| `{{author}}` | 作者名（已处理国籍标识和多作者） | ✅ | ✅ |
+| `{{aliases}}` | 书名别名数组 | ❌ | ✅ |
+| `{{cover}}` | 封面图 URL | ✅ | ✅ |
+| `{{bookId}}` | 书籍 ID | ✅ | ✅ |
+| `{{tags}}` | 标签数组（包含 reading、book 及处理后的作者名） | ✅ | ✅ |
+| `{{status}}` | 阅读状态（想读/在读/已读） | ✅ | ✅ |
+| `{{progress}}` | 阅读进度（0-100） | ❌ | ✅ |
+| `{{readingTime}}` | 阅读时长（如"7小时7分钟"） | ❌ | ✅ |
+| `{{startDate}}` | 开始阅读日期（YYYY-MM-DD） | ❌ | ✅ |
+| `{{finishDate}}` | 完成阅读日期（YYYY-MM-DD） | ❌ | ✅ |
+| `{{lastReadDate}}` | 最后阅读日期（YYYY-MM-DD） | ❌ | ✅ |
+| `{{exportTime}}` | 导出时间（YYYY/M/D HH:mm:ss） | ✅ | ✅ |
+| `{{#chapters}}...{{/chapters}}` | 章节循环块 | ❌ | ✅ |
+| `{{chapterTitle}}` | 章节标题 | ❌ | ✅ |
+| `{{underlineText}}` | 划线原文 | ❌ | ✅ |
+| `{{reviewText}}` | 想法/点评内容 | ❌ | ✅ |
+| `{{createTime}}` | 创建时间 | ❌ | ✅ |
+| `{{#reviews}}...{{/reviews}}` | 书评循环块 | ❌ | ✅ |
+| `{{reviewText}}` | 书评内容 | ❌ | ✅ |
+
+> ⚠️ **批量导出**指"导出书架笔记"、"导出已读的书"等批量操作，只使用 `/shelf/sync` 数据。
+> **单本导出**指"导出《书名》的笔记"，调用完整接口链获取全部信息。
 
 ## 作者名处理规则
 

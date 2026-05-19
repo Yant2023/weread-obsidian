@@ -1,7 +1,7 @@
 ---
 name: weread-obsidian
 description: 微信读书笔记导出助手 — 搜索书籍、管理书架、查看笔记划线、浏览书评、阅读统计、发现推荐好书，并将笔记导出为 Obsidian 兼容的 Markdown 格式
-version: 1.0.0
+version: 1.0.1
 ---
 
 # weread-obsidian — 微信读书笔记导出助手
@@ -204,6 +204,8 @@ Start-Process "https://weread.qq.com/r/weread-skills"
 
 **触发**：用户说"导出书架笔记"、"导出已读的书"等
 
+> ⚠️ **重要提示**：批量导出仅使用 `/shelf/sync` 返回的书架列表数据，书名、作者、封面、分类等字段直接渲染，不调用 `/book/info` 和 `/book/getprogress`。笔记内容（划线、想法）也将在单本导出时补充。如需获取完整书籍信息，请逐本导出。
+
 **Step 1：获取书架**
 - 调用 `/shelf/sync` 获取书架所有书籍
 
@@ -215,15 +217,23 @@ Start-Process "https://weread.qq.com/r/weread-skills"
   - 导出有笔记的书籍：`reviewCount > 0 OR noteCount > 0 OR bookmarkCount > 0`
 - 静默执行，不逐个确认
 
-**Step 3：遍历导出**
-- 对每本书执行单本导出流程（Step 2-6）
-- 记录成功/失败数量
+**Step 3：生成框架文件**
+- 根据 `/shelf/sync` 返回的字段渲染 Markdown（字段来源见下表）
+- **不调用** `/book/info`、`/book/getprogress`、`/book/bookmarklist`、`/review/list/mine`
+- 笔记内容区域（划线、想法）留空或标注"待单本导出补充"
+
+| 字段来源 | 可用字段 |
+|----------|----------|
+| `/shelf/sync` → `books[]` | bookId、title、author、cover、category、readUpdateTime、finishReading |
+| `/shelf/sync` → `books[]`（无可用字段） | progress、readingTime、startDate、finishDate、lastReadDate、笔记内容 → **留空** |
 
 **Step 4：汇总报告**
 ```
-导出完成：
+导出完成（框架）：
 ├── 成功：X 本
 └── 失败：X 本（详见上文）
+
+提示：笔记内容将在单本导出时补充完整。
 ```
 
 ### 同步更新流程（二次同步）
