@@ -166,9 +166,9 @@ Start-Process "https://weread.qq.com/r/weread-skills"
 | 导出《书名》的笔记 | 导出单本书的笔记 | bookId 匹配 |
 | 导出书架笔记 | 导出书架全部书籍的笔记 | 不过滤 |
 | 导出有笔记的书籍 | 只导出有划线/想法/书评的书籍 | reviewCount > 0 OR noteCount > 0 OR bookmarkCount > 0 |
-| 导出想读的书 | 导出阅读进度 <1% 的书籍 | progress < 1 |
-| 导出在读的书 | 导出阅读进度 1-99% 的书籍 | progress >= 1 AND progress < 100 |
-| 导出已读的书 | 导出阅读进度 =100% 的书籍 | progress = 100 |
+| 导出想读的书 | 导出未开始阅读且未标记读完的书籍 | progress < 1 AND finishReading != 1 |
+| 导出在读的书 | 导出阅读中且未标记读完的书籍 | progress >= 1 AND progress < 100 AND finishReading != 1 |
+| 导出已读的书 | 导出阅读进度 =100% 的书籍，或用户手动标记为读完的书籍 | progress = 100 OR finishReading = 1 |
 
 ### 单本书导出流程
 
@@ -208,7 +208,11 @@ Start-Process "https://weread.qq.com/r/weread-skills"
 - 调用 `/shelf/sync` 获取书架所有书籍
 
 **Step 2：筛选书籍**
-- 按指令条件筛选（progress、reviewCount 等）
+- 按指令条件筛选：
+  - 导出已读的书：`progress = 100 OR finishReading = 1`
+  - 导出在读的书：`progress >= 1 AND progress < 100 AND finishReading != 1`
+  - 导出想读的书：`progress < 1 AND finishReading != 1`
+  - 导出有笔记的书籍：`reviewCount > 0 OR noteCount > 0 OR bookmarkCount > 0`
 - 静默执行，不逐个确认
 
 **Step 3：遍历导出**
